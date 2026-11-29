@@ -96,6 +96,26 @@ database table, SQL grant, or additional sudo command is required for send-only
 support. Existing per-server `.env` and `.sql` profiles need no changes when
 using the default map path.
 
+## Admin interface and pagination
+
+The admin interface uses server-rendered Blade templates and shared CSS in
+`resources/views/layouts/app.blade.php`. Pagination uses the
+`resources/views/pagination/mxcentral.blade.php` template registered in
+`app/Providers/AppServiceProvider.php`, rather than Laravel's default
+Tailwind-dependent controls. No Node/npm build, new package, database change,
+sudo rule, or per-server environment change is needed for the pagination fix.
+
+Deploy all three files together. The normal deploy script clears Laravel's
+compiled views with `php artisan optimize:clear`. When manually updating these
+files, run `php artisan view:clear` from the deployed application directory as
+the configured application user. Reload the host's active PHP-FPM service if
+its OPcache configuration does not automatically revalidate changed PHP files;
+use that host's installed PHP version rather than assuming a service name.
+
+After deployment, check a multi-page list such as received mail or the audit
+log: Previous/Next controls and page numbers should be compact, the current
+page should be highlighted, and navigation should retain active filters.
+
 ## Deploy App
 
 From the repo root on the build/workstation:

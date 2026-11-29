@@ -528,8 +528,25 @@ Check that the helper is installed, its root-owned JSON configuration matches
 this host, and sudoers permits the PHP pool user to execute only the fixed
 helper path. The UI reports helper status after each save.
 
+### Why are pagination arrows oversized?
+
+Laravel's default pagination template relies on Tailwind utility styles, which
+the MXCentral admin layout does not load. MXCentral now registers its own shared
+`pagination.mxcentral` Blade view for both numbered and simple pagination, with
+styles in `resources/views/layouts/app.blade.php`. It uses Previous/Next text
+controls instead of SVG arrows and preserves page links and query parameters.
+
+Deploy the provider, pagination view, and layout together. For manual updates,
+clear compiled views and reload PHP-FPM if required by the server's OPcache
+configuration; see [installation notes](INSTALL.md#admin-interface-and-pagination).
+No Tailwind build or additional package is required for these controls.
+
 ## Tests
 
 ```bash
+cd mxcentral-for-iRedmail
 php artisan test
 ```
+
+`PaginationViewTest` covers shared numbered/simple pagination, page boundaries,
+and preservation of query parameters on activity and audit-log page links.

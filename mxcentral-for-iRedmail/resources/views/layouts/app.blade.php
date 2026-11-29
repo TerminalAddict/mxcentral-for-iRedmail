@@ -653,6 +653,25 @@
         .quarantine-summary-table th:last-child,
         .quarantine-summary-table td:last-child { width: 180px; }
         .pagination { margin: 14px 0 18px; }
+        .pagination-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .pagination-nav__control {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            min-height: 40px;
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--text);
+            text-decoration: none;
+        }
+        .pagination-nav a:hover { background: var(--accent-soft); }
+        .pagination-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .pagination-nav [aria-current="page"] { background: var(--accent); border-color: var(--accent); color: white; }
+        .pagination-nav [aria-disabled="true"] { color: var(--muted); background: var(--surface-alt); }
+        .pagination-nav__ellipsis { padding: 6px; color: var(--muted); }
         .checkboxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
         .checkboxes label { display: flex; align-items: center; gap: 8px; }
         .checkboxes input { width: auto; }
